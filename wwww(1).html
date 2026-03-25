@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story - AMAL & HAFIDI</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Dancing+Script:wght@700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffe; 
+            font-family: 'Courier Prime', monospace;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        #mainDiv {
+            width: 90%;
+            max-width: 1000px;
+            display: none; /* Mkhbi hta tcliki */
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        /* L-koutiba dyal l-code */
+        #code-area {
+            width: 45%;
+            color: #333;
+            font-size: 16px;
+            line-height: 1.6;
+            animation: slideIn 1.5s ease-out;
+        }
+
+        .keyword { color: #7f0055; font-weight: bold; }
+        .string { color: #2a36ff; }
+        .comments { color: #3f7f5f; }
+
+        /* L-glayb u l-chrono */
+        #heart-area {
+            width: 50%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .heart {
+            color: #e74c3c;
+            font-size: 100px;
+            animation: pulse 1.2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        #chrono-display {
+            font-size: 20px;
+            color: #444;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        #timer-val {
+            display: block;
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff4d6d;
+            margin-top: 10px;
+        }
+
+        .name-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 45px;
+            color: #c70039;
+            margin-bottom: 10px;
+        }
+
+        /* L-khelfa dyal "Always Together" */
+        #footer-text {
+            position: absolute;
+            bottom: -80px;
+            width: 100%;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 35px;
+            color: #666;
+            opacity: 0;
+            transition: opacity 2s ease-in;
+        }
+
+        /* L-bouton */
+        #start-btn {
+            padding: 20px 40px;
+            font-size: 20px;
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+            transition: 0.3s;
+            z-index: 10;
+        }
+
+        #start-btn:hover {
+            background-color: #c70039;
+            transform: scale(1.05);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="start-btn">❤️ Start Our Story</button>
+
+    <div id="mainDiv">
+        <div id="code-area">
+            <span class="comments">/**</span><br>
+            <span class="comments">* INITIALIZING LOVE...</span><br>
+            <span class="comments">*/</span><br>
+            Boy boy = <span class="keyword">new</span> Boy(<span class="string">"HAFIDI"</span>);<br>
+            Girl girl = <span class="keyword">new</span> Girl(<span class="string">"AMAL"</span>);<br><br>
+            <span class="comments">// Starting the count from this second.</span><br>
+            <span class="keyword">while</span> (true) {<br>
+            &nbsp;&nbsp;HAFIDI.love(AMAL);<br>
+            &nbsp;&nbsp;AMAL.love(HAFIDI);<br>
+            &nbsp;&nbsp;<span class="comments">// Every moment matters.</span><br>
+            }<br>
+        </div>
+
+        <div id="heart-area">
+            <div class="name-title">AMAL & HAFIDI</div>
+            <div class="heart">❤️</div>
+            <div id="chrono-display">
+                Here Our Story Begins:<br>
+                <span id="timer-val">00:00:00</span>
+            </div>
+        </div>
+
+        <div id="footer-text">...Always Together...</div>
+    </div>
+
+    <script>
+        const startBtn = document.getElementById('start-btn');
+        const mainDiv = document.getElementById('mainDiv');
+        const timerVal = document.getElementById('timer-val');
+        const footer = document.getElementById('footer-text');
+
+        let seconds = 0, minutes = 0, hours = 0;
+
+        startBtn.addEventListener('click', () => {
+            startBtn.style.display = 'none';
+            mainDiv.style.display = 'flex';
+            
+            // Bayen "Always Together" wra wahed chwiya
+            setTimeout(() => {
+                footer.style.opacity = '1';
+            }, 1000);
+
+            setInterval(() => {
+                seconds++;
+                if (seconds >= 60) { seconds = 0; minutes++; }
+                if (minutes >= 60) { minutes = 0; hours++; }
+
+                const h = hours < 10 ? "0" + hours : hours;
+                const m = minutes < 10 ? "0" + minutes : minutes;
+                const s = seconds < 10 ? "0" + seconds : seconds;
+
+                timerVal.innerText = `${h}:${m}:${s}`;
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
